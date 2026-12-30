@@ -41,9 +41,9 @@ function getSearchResults(query: string) {
   return results;
 }
 
-export default async function SearchPage({ searchParams }: { searchParams: { q?: string } }) {
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const resolvedParams = await searchParams;
-  const query = resolvedParams.q || "";
+  const query = typeof resolvedParams.q === "string" ? resolvedParams.q : "";
   const results = getSearchResults(query);
 
   return (

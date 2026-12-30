@@ -5,6 +5,7 @@ import Link from "next/link";
 
 // 1. Entha course-o antha folder-a thedi padikkum
 function getTopics(course: string) {
+  if (!/^[a-z0-9_-]+$/i.test(course)) return [];
   const folder = path.join(process.cwd(), `content/${course}`);
   
   if (!fs.existsSync(folder)) return [];
@@ -24,7 +25,7 @@ function getTopics(course: string) {
 }
 
 // 2. Master Dashboard Component
-export default async function CoursePage({ params }: { params: { course: string } }) {
+export default async function CoursePage({ params }: { params: Promise<{ course: string }> }) {
   const resolvedParams = await params;
   const course = resolvedParams.course; // URL la irunthu course name edukkuthu
   const topics = getTopics(course);
