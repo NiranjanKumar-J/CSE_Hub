@@ -12,6 +12,7 @@ export default function AdminPage() {
     e.preventDefault();
     setStatus("Saving...");
 
+    try {
     const res = await fetch("/api/add-topic", {
       method: "POST",
       body: JSON.stringify({ course, title, description, content }),
@@ -23,13 +24,16 @@ export default function AdminPage() {
       setTitle(""); setDescription(""); setContent(""); // Form clear
       setTimeout(() => setStatus(""), 3000);
     } else {
-      setStatus("Error saving file.");
+      const data = await res.json();
+      setStatus(data.message || "Error saving file.");
     }
+    } catch { setStatus("Unable to reach the server."); }
   };
 
   return (
     <div className="max-w-3xl mx-auto py-10 px-6 font-mono text-gray-200">
       <h1 className="text-3xl font-bold text-purple-400 mb-6">⚙️ Content Creator Studio</h1>
+      <p className="mb-4 text-gray-400">Local development only. Deployed content is published through Git.</p>
       
       <form onSubmit={handleSave} className="bg-gray-900 p-6 rounded-xl border border-gray-700 space-y-4">
         
@@ -73,7 +77,7 @@ export default function AdminPage() {
         </div>
 
         <button type="submit" className="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 rounded transition-colors">
-          Save & Publish Topic
+          Save Local Topic
         </button>
 
         {status && <p className="text-center text-green-400 mt-2">{status}</p>}

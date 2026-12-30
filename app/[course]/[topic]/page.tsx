@@ -6,6 +6,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 function getTopicContent(course: string, topic: string) {
+  if (!/^[a-z0-9_-]+$/i.test(course) || !/^[a-z0-9_-]+$/i.test(topic)) return null;
   const filePath = path.join(process.cwd(), `content/${course}/${topic}.md`);
   if (!fs.existsSync(filePath)) return null;
 
@@ -14,7 +15,7 @@ function getTopicContent(course: string, topic: string) {
   return { data, content };
 }
 
-export default async function TopicPage({ params }: { params: { course: string; topic: string } }) {
+export default async function TopicPage({ params }: { params: Promise<{ course: string; topic: string }> }) {
   const resolvedParams = await params;
   const course = resolvedParams.course;
   const topic = resolvedParams.topic;
