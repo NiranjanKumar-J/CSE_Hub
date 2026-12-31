@@ -1,5 +1,7 @@
 # CSE Hub
 
+**Live demo:** [https://cse-hub-iota.vercel.app](https://cse-hub-iota.vercel.app)
+
 An educational platform for computer science students. Browse and search Markdown notes across DBMS, Operating Systems, Neural Networks, Environmental Science and Web Technologies.
 
 **Stack:** Next.js App Router, TypeScript, React, Tailwind CSS, MongoDB/Mongoose and NextAuth.
